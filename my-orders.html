@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders - Fast Food Palace</title>
+<style>
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  /* Realistic fast food background */
+  background:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+  color:#fff;
+  min-height:100vh;
+}
+.overlay {
+  background:rgba(0,0,0,0.65); 
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+.navbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+  background:rgba(0,0,0,0.85);
+}
+.logo {font-size:1.8rem;font-weight:bold;color:#ffcc00;}
+.nav-links {list-style:none;display:flex;gap:20px;}
+.nav-links a {color:#fff;text-decoration:none;font-weight:bold;transition:0.3s;}
+.nav-links a:hover,.nav-links a.active {color:#ffcc00;}
+.content {flex:1;display:flex;flex-direction:column;align-items:center;padding:30px;}
+input {padding:10px;margin:10px;border-radius:5px;border:none;font-size:1em;width:250px;}
+.table-container {width:90%;max-width:700px;background:rgba(0,0,0,0.7);padding:20px;border-radius:12px;margin:20px auto;}
+table {width:100%;border-collapse:collapse;margin-top:15px;}
+th,td {padding:10px;border-bottom:1px solid #555;text-align:center;}
+.cancel-btn {background:red;color:#fff;border:none;padding:5px 10px;cursor:pointer;border-radius:5px;}
+.cancel-btn:hover {background:darkred;}
+.back-btn {margin-top:10px;padding:10px 15px;background:#4CAF50;border:none;color:#fff;border-radius:5px;cursor:pointer;font-weight:bold;}
+.back-btn:hover {background:#2e7d32;}
+footer {background:rgba(0,0,0,0.85);padding:20px;text-align:center;color:#ffcc00;font-weight:bold;margin-top:auto;}
+</style>
+</head>
+<body>
+<div class="overlay">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">🍔 Fast Food Palace</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="order.html">Order</a></li>
+      <li><a href="my-orders.html" class="active">My Orders</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Content -->
+  <div class="content">
+    <h1>My Orders</h1>
+    <input type="text" id="userNumber" placeholder="Enter your phone number">
+    <button class="back-btn" onclick="fetchOrders()">Show My Orders</button>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Items</th>
+            <th>Total (Rs)</th>
+            <th>Date</th>
+            <th>Cancel</th>
+          </tr>
+        </thead>
+        <tbody id="ordersList"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Fast Food Palace | All rights reserved | Call us: 123-456-7890
+  </footer>
+</div>
+
+<script>
+async function fetchOrders(){
+  const number=document.getElementById("userNumber").value.trim();
+  if(!number){alert("Enter your phone number"); return;}
+
+  try{
+    const res=await fetch("http://localhost:5000/orders");
+    const orders=await res.json();
+    // filter by string comparison after trimming spaces
+    const userOrders=orders.filter(o=>String(o.userNumber).trim()===number);
+
+    const ordersList=document.getElementById("ordersList");
+    ordersList.innerHTML="";
+
+    if(userOrders.length===0){
+      ordersList.innerHTML="<tr><td colspan='4'>No orders found</td></tr>";
+      return;
+    }
+
+    userOrders.forEach(o=>{
+      const row=document.createElement("tr");
+      row.innerHTML=`<td>${o.items.join(", ")}</td>
+        <td>${o.total}</td>
+        <td>${new Date(o.date).toLocaleString()}</td>
+        <td><button class="cancel-btn" onclick="cancelOrder('${o._id}')">Cancel</button></td>`;
+      ordersList.appendChild(row);
+    });
+
+  }catch(err){
+    alert("⚠ Backend not running or MongoDB issue!");
+    console.error(err);
+  }
+}
+
+async function cancelOrder(id){
+  if(!confirm("Are you sure you want to cancel this order?")) return;
+  try{
+    const res=await fetch(`http://localhost:5000/orders/${id}`,{method:"DELETE"});
+    const data=await res.json();
+    alert(data.message);
+    fetchOrders(); // refresh list
+  }catch(err){
+    alert("⚠ Error cancelling order");
+    console.error(err);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast Food Palace - Menu</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      color: #fff;
+      /* Full background image - covers entire page, fixed on scroll */
+      background: url('https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') fixed center/cover no-repeat;
+      height: 100vh; /* Full viewport height */
+      background-size: cover; /* Covers full area without distortion */
+      background-position: center center;
+      background-attachment: fixed; /* Stays in place while scrolling */
+      background-repeat: no-repeat; /* No tiling */
+    }
+
+    /* Ensure content scrolls over background */
+    html {
+      height: 100%;
+    }
+
+    /* Navbar */
+    header {
+      background: rgba(0, 0, 0, 0.85);
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    .nav-links li a:hover {
+      color: #ffcc00;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 50vh;
+      background: rgba(0, 0, 0, 0.3); /* Semi-transparent overlay on body background */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+
+    /* Menu Section */
+    .menu-section {
+      padding: 50px 30px;
+      position: relative;
+      min-height: 100vh; /* Ensures section is tall enough to scroll over background */
+    }
+    .menu-section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8); /* Dark overlay for readability */
+    }
+    .menu-ordered-list {
+      position: relative;
+      z-index: 1;
+      list-style-position: inside;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .menu-ordered-list li {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .menu-ordered-list li:hover {
+      transform: translateY(-10px);
+    }
+    .menu-ordered-list li img {
+      width: 100%;
+      max-width: 250px;
+      height: 180px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-bottom: 15px;
+      display: block;
+      border: 2px solid rgba(255, 255, 255, 0.3); /* Visible border to see image area */
+    }
+    .menu-ordered-list li h3 {
+      color: #ffcc00;
+      margin-bottom: 5px;
+    }
+    .menu-ordered-list li p {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .price {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #ffcc00;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.9);
+      padding: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 50px;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      background: #ffcc00;
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background: #ffaa00;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-ordered-list li {
+        padding: 15px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .menu-ordered-list li img {
+        max-width: 100%;
+        height: auto;
+      }
+      body {
+        background-attachment: scroll; /* Better for mobile performance */
+      }
+    }
+  </style>
+</head>
+<body class="menu-page">
+
+  <!-- Navbar -->
+  <header>
+   <nav class="navbar">
+  <div class="logo">🍔 Fast Food Palace</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html" class="active">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="order.html">Order</a></li>
+    <li><a href="my-orders.html">My Orders</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Our Delicious Menu</h1>
+      <p>Choose from Burgers, Pizza, Fries, Drinks & More</p>
+    </div>
+  </section>
+
+  <!-- Menu Ordered List with 5 NEW Reliable Images from Unsplash -->
+  <section class="menu-section">
+    <ol class="menu-ordered-list">
+
+      <!-- 1st: Burger -->
+      <li>
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Zinger Burger" loading="lazy" onerror="this.src='https://via.placeholder.com/250x180/ff6b6b/ffffff?text=Burger'; this.style.backgroundColor='#ff6b6b';">
+        <h3>Zinger Burger</h3>
+        <p>Spicy chicken with fresh veggies</p>
+        <span class="price">Rs. 450</span>
+        <a href="#" class="btn">Add to Cart</a>
+      </li>
+
+  
+      
+      <li>
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cheese Pizza" loading="lazy" onerror="this.src='https://via.placeholder.com/250x180/4ecdc4/ffffff?text=Pizza'; this.style.backgroundColor='#4ecdc4';">
+        <h3>Cheese Pizza</h3>
+        <p>Loaded with mozzarella cheese</p>
+        <span class="price">Rs. 800</span>
+        <a href="#" class="btn">Add to Cart</a>
+      </li>
+
+  
+      <li>
+        <img src="./website img/img3.webp" alt="masala frice">
+        <h3>Crispy Fries</h3>
+        <p>Golden & crunchy potato fries</p>
+        <span class="price">Rs. 250</span>
+        <a href="#" class="btn">Add to Cart</a>
+      </li>
+
+  
+      <li>
+        <img src="./website img/img2.jfif" alt="clubsandwhich">
+        <h3>sandwhich</h3>
+        <p>speice clubsandwhich</p>
+        <span class="price">Rs. 420</span>
+        <a href="#" class="btn">Add to Cart</a>
+      </li>
+
+  
+      <li>
+        <img src="./website img/img 1.jpg" alt="Burger">
+        <h3>our decelious zinger roll</h3>
+        <p>TRY IT NOW</p>
+        <span class="price">Rs. 350</span>
+        <a href="#" class="btn">Add to Cart</a>
+      </li>
+
+    </ol>
+  </section>
+
+  
+  <footer>
+    <p>© 2025 Fast Food Palace | Follow us on Social Media</p>
+  </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+  
+
+  <script>
+    
+    (function(){
+      function setBgFor(el){
+        const bg = el.getAttribute('data-bg');
+        const fallback = el.getAttribute('data-bg-fallback') || 'https://picsum.photos/1500/900?random=' + Math.floor(Math.random()*1000);
+        if(!bg) { el.style.backgroundImage = `url('${fallback}')`; return; }
+        const img = new Image();
+        img.onload = function(){ el.style.backgroundImage = `url('${bg}')`; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; }
+        img.onerror = function(){ el.style.backgroundImage = `url('${fallback}')`; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; }
+        img.src = bg;
+      }
+      document.querySelectorAll('[data-bg]').forEach(setBgFor);
+    })();
+
+        (function(){
+      document.querySelectorAll('img[data-src]').forEach(function(img){
+        const src = img.getAttribute('data-src');
+        const fallback = img.getAttribute('data-fallback') || ('https://picsum.photos/600/400?random=' + Math.floor(Math.random()*1000));
+        
+        img.src = src;
+        
+        img.onerror = function(){ if(img.src !== fallback) img.src = fallback; };
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
